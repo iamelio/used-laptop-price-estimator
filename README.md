@@ -4,9 +4,11 @@ Prices a used laptop in naira and explains the price line by line, printed as a 
 
 **Live site: https://tally.madebyelio.com**
 
-To walk through the data and the model step by step, open the notebook in Google Colab:
+To walk through the data and the model step by step, open [`notebooks/laptop_price_model.ipynb`](notebooks/laptop_price_model.ipynb) in Jupyter Notebook (see [Run the notebook in Anaconda](#run-the-notebook-in-anaconda)) or in Google Colab:
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/iamelio/used-laptop-price-estimator/blob/main/notebooks/laptop_price_model.ipynb)
+
+The main dataset is the [Laptops Price Dataset on Kaggle](https://www.kaggle.com/datasets/juanmerinobermejo/laptops-price-dataset), with a copy in [`data/laptops.csv`](data/laptops.csv).
 
 ## How it fits together
 
@@ -30,18 +32,37 @@ The site and the model only meet at the API contract. [`docs/CONTRACT.md`](docs/
 | `api/app/predictors/mock.py` | Hand-tuned stand-in, used when `PREDICTOR` isn't set to `model` |
 | `api/tests/` | Contract tests that every predictor must pass |
 | `contract/` | Generated OpenAPI spec and example request, options and response |
+| `data/laptops.csv` | The 2,160 European laptop listings the model learns from |
 | `model/train.py` | Downloads the dataset, trains the model into `model/artifacts/`, then calibrates it |
 | `model/calibrate.py` | Scales prices to the Nigerian market using `model/nigeria_listings.csv` |
 | `model/nigeria_listings.csv` | 80 used-laptop listings from Jiji, November 2026, with how each year was worked out |
 | `model/artifacts/` | The trained model the API loads. It's committed, so the model works straight after cloning. |
 | `model/tune.py` | Experiments behind the model: features, hyperparameter search, model families |
-| `notebooks/laptop_price_model.ipynb` | Colab notebook and project report: data, cleaning, features, a cross-validated comparison of six models, calibration, how one price becomes the receipt, limitations, and likely defence questions |
+| `notebooks/laptop_price_model.ipynb` | Jupyter notebook and project report that builds the whole model in its own cells, each explained line by line: data, cleaning, features, a cross-validated comparison of six models, training, the fair range, calibration, how one price becomes the receipt, limitations, and likely defence questions. Runs in Anaconda or Colab. |
+| `environment.yml` | Anaconda environment for the notebook |
+| `tableau/` | CSV exports from the notebook and step-by-step instructions for a Tableau dashboard |
 | `Dockerfile` | Builds the site and API into one container |
 
 ## Who does what
 
 - **Design, frontend and architecture:** the design lead.
 - **Dataset, training and `ModelPredictor`:** Kosi.
+
+## Run the notebook in Anaconda
+
+1. Install [Anaconda](https://www.anaconda.com/download), then download this repo (**Code → Download ZIP**) and unzip it.
+2. Open **Anaconda Navigator**, launch **Jupyter Notebook**, and open `notebooks/laptop_price_model.ipynb` from the unzipped folder.
+3. Press **Shift + Enter** to run one cell at a time, or **Run → Run All Cells**. It takes about 3 minutes. The first cell installs LightGBM, which Anaconda doesn't include.
+
+For a clean environment with exact versions instead, run these in the Anaconda Prompt from the repo folder:
+
+```bash
+conda env create -f environment.yml
+conda activate tally
+jupyter notebook notebooks/laptop_price_model.ipynb
+```
+
+The notebook's last section saves its results to `tableau/` as CSV files; [`tableau/README.md`](tableau/README.md) explains how to build a Tableau dashboard from them.
 
 ## Run it locally
 

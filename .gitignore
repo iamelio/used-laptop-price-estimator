@@ -7,3 +7,5 @@ dist/
 .DS_Store
 model/artifacts/tuning/
 model/data/
+notebooks/saved_model/
+saved_model/

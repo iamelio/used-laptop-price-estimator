@@ -1,0 +1,12 @@
+line,amount,source,order
+Dell brand,127000.0,model,1
+Ultrabook build,51000.0,model,2
+Intel Core i7,99000.0,model,3
+XPS 13 model,59000.0,model,4
+16 GB RAM,25000.0,model,5
+512 GB storage,-33000.0,model,6
+Graphics not known,-2000.0,model,7
+Screen size not known,-1000.0,model,8
+"Age, 5 years",-207000.0,model,9
+Good condition,-38000.0,adjustment,10
+Battery: half a day,-22000.0,adjustment,11

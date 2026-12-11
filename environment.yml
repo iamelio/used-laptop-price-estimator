@@ -1,0 +1,11 @@
+name: tally
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - notebook
+  - pandas
+  - numpy
+  - matplotlib
+  - scikit-learn>=1.6
+  - lightgbm>=4.5

@@ -1,0 +1,7 @@
+model,cv_error,train_error,test_error,test_median_error_pct,test_r2
+LightGBM (project),373583,293803,422365,13.6,0.818
+Ridge,409944,383034,490847,15.8,0.736
+Linear regression,411395,382367,497395,16.4,0.733
+Random forest,414201,199700,427872,13.2,0.814
+Decision tree,515219,119677,541126,16.0,0.748
+Median price (no ML),1115086,1108477,1243926,46.0,-0.141
